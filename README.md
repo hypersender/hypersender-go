@@ -11,6 +11,8 @@
 
 The official Go SDK for the Hypersender WhatsApp API, SMS API, and OTP API. Send WhatsApp messages from Golang, send SMS from your own Android phone, and verify users with one-time codes. No dependencies beyond the standard library.
 
+Hypersender lives at [hypersender.com](https://hypersender.com). For a full send-and-receive example, read [Golang WhatsApp API: Send and Receive Messages in Go](https://hypersender.com/en/blog/golang-whatsapp).
+
 # Installation
 
 You can install the package with `go get` (Go 1.24+):

@@ -169,13 +169,25 @@ func TestEndpoints(t *testing.T) {
 		{"RequestCode", func(c *Client) error {
 			_, err := c.OTP.RequestCode(ctx, "1@c.us", &RequestCodeOptions{Length: 6, UseLetter: Bool(false), Name: "Shop"})
 			return err
-		}, "POST", "/otp/v2/otp-1/request-code", "otp-key", `{"chatId":"1@c.us","length":6,"useLetter":false,"name":"Shop"}`},
+		}, "POST", "/otp/v2/otp-1/request-code", "otp-key", `{"chatId":"1@c.us","length":6,"useNumber":true,"useLetter":false,"allCapital":false,"name":"Shop"}`},
+		{"RequestCode letters", func(c *Client) error {
+			_, err := c.OTP.RequestCode(ctx, "1@c.us", &RequestCodeOptions{UseLetter: Bool(true), AllCapital: Bool(true), Name: "Shop"})
+			return err
+		}, "POST", "/otp/v2/otp-1/request-code", "otp-key", `{"chatId":"1@c.us","useNumber":true,"useLetter":true,"allCapital":true,"name":"Shop"}`},
+		{"RequestCode nil options", func(c *Client) error {
+			_, err := c.OTP.RequestCode(ctx, "1@c.us", nil)
+			return err
+		}, "POST", "/otp/v2/otp-1/request-code", "otp-key", `{"chatId":"1@c.us","useNumber":true,"useLetter":false,"allCapital":false}`},
 		{"ValidateCode", func(c *Client) error { _, err := c.OTP.ValidateCode(ctx, "1@c.us", "123456"); return err },
 			"POST", "/otp/v2/otp-1/validate-code", "otp-key", `{"chatId":"1@c.us","code":"123456"}`},
 		{"GenerateLink", func(c *Client) error {
 			_, err := c.OTP.GenerateLink(ctx, "1@c.us", &GenerateLinkOptions{Expires: 600, Callback: &OTPLinkCallback{Success: "https://x"}})
 			return err
-		}, "POST", "/otp/v2/otp-1/generate-link", "otp-key", `{"chatId":"1@c.us","expires":600,"callback":{"success":"https://x"}}`},
+		}, "POST", "/otp/v2/otp-1/generate-link", "otp-key", `{"chatId":"1@c.us","expires":600,"message":{"prompt":"Send me my login link","success":"Here is your link: {link}","failed":"Login failed, please try again later.","expired":"This link has expired. Please request another one."},"callback":{"success":"https://x"}}`},
+		{"GenerateLink custom prompt", func(c *Client) error {
+			_, err := c.OTP.GenerateLink(ctx, "1@c.us", &GenerateLinkOptions{Name: "Shop", Message: &OTPLinkMessage{Prompt: "Log me in"}, Callback: &OTPLinkCallback{Success: "https://x", Failed: "https://y"}})
+			return err
+		}, "POST", "/otp/v2/otp-1/generate-link", "otp-key", `{"chatId":"1@c.us","expires":1800,"name":"Shop","message":{"prompt":"Log me in","success":"Here is your link: {link}","failed":"Login failed, please try again later.","expired":"This link has expired. Please request another one."},"callback":{"success":"https://x","failed":"https://y"}}`},
 		// Enterprise
 		{"CreateInstance", func(c *Client) error {
 			_, err := c.Enterprise.CreateInstance(ctx, "+201234567890", "Support", nil)

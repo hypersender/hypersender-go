@@ -70,7 +70,7 @@ func ExampleOTPService_RequestCode() {
 	client := hypersender.NewClient()
 	ctx := context.Background()
 
-	client.OTP.RequestCode(ctx, "201234567890@c.us", &hypersender.RequestCodeOptions{Length: 6, Name: "My Shop"})
+	client.OTP.RequestCode(ctx, "201234567890@c.us", &hypersender.RequestCodeOptions{Length: 6, Name: "My Shop"}) // useNumber, useLetter and allCapital are filled in
 
 	res, err := client.OTP.ValidateCode(ctx, "201234567890@c.us", "123456")
 	if err != nil {

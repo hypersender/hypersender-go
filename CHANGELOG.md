@@ -2,7 +2,7 @@
 
 All notable changes to `hypersender-go` will be documented in this file.
 
-## Unreleased
+## v1.0.1
 
 - `OTP.RequestCode` now sends `useNumber` (true), `useLetter` (false) and `allCapital` (false) when you leave them nil. The API rejects the request with a 422 error without them. `Name` is also required by the API.
 - `OTP.GenerateLink` now sends `expires` (1800) and any empty message (prompt, success, failed, expired) with a default text, for the same reason. `Name` and both callback URLs are required by the API.
